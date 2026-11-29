@@ -1,9 +1,10 @@
+-- Published IDs must be filled from Roblox Studio; blank IDs stay disabled.
 return {
 	WalkAnimationId = "rbxassetid://104789365891956",
 	RunAnimationId = "rbxassetid://127404678659518",
 	SwordRunAnimationId = "rbxassetid://124752628014679",
 	Priority = Enum.AnimationPriority.Movement,
-	DashSpeed=1.8,
+	DashAnimationId = "",
 	DashPriority = Enum.AnimationPriority.Action,
 	WeaponAnimations = {
 		{ ToolName = "Sword", Type = "Sword", IdleAnimationId = "" },
