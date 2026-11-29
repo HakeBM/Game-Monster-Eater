@@ -1,0 +1,5 @@
+# Herramientas del proyecto. Instalar con: rokit install
+# (https://github.com/rojo-rbx/rokit). Sustituye a versionar rojo.exe.
+[tools]
+rojo = "rojo-rbx/rojo@7.4.4"
+stylua = "JohnnyMorganz/StyLua@0.20.0"
