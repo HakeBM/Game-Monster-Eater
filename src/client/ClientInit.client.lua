@@ -3,6 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
 local configFolder = sharedFolder:WaitForChild("Config")
 local GameConfig = require(configFolder:WaitForChild("GameConfig"))
+require(sharedFolder:WaitForChild("Logger")).Init()
 
 print(string.format("[ClientInit] Cliente inicializado | %s v%s", GameConfig.Name, GameConfig.Version))
 

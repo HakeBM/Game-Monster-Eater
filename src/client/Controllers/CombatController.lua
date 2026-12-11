@@ -29,7 +29,7 @@ local animationDebug = {
 	Reason = "—",
 }
 
-local RIGHT_CLICK_ACTION = "MonsterEater_RightClickAttack"
+
 local DEBUG_TOGGLE_ACTION = "MonsterEater_ToggleCombatDebug"
 local RESET_REASON_LABELS = {
 	AttackCooldown = "Cooldown compartido",
@@ -205,12 +205,6 @@ local function requestAttack(input)
 	end
 end
 
-local function onRightClickAttack(_, inputState)
-	if inputState == Enum.UserInputState.Begin and equippedWeapon and equippedWeapon.Parent == player.Character then
-		requestAttack("RC")
-	end
-	return Enum.ContextActionResult.Sink
-end
 
 local function setEquippedWeapon(tool)
 	if equippedWeapon == tool then
@@ -219,6 +213,11 @@ local function setEquippedWeapon(tool)
 	if equippedWeapon then
 		CombatAnimationController.OnWeaponUnequipped(equippedWeapon)
 	end
+	equippedWeapon = tool
+	if equippedWeapon then
+		CombatAnimationController.OnWeaponEquipped(equippedWeapon)
+	end
+end
 	ContextActionService:UnbindAction(RIGHT_CLICK_ACTION)
 	equippedWeapon = tool
 	if equippedWeapon then

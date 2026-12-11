@@ -1,9 +1,16 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Logger = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logger"))
+Logger.Init()
+
 for _, module in script.Parent:WaitForChild("Services"):GetChildren() do
 	if module:IsA("ModuleScript") then
 		local ok, result = pcall(require, module)
 		if not ok then
-			warn("[Diagnóstico] Falla en", module:GetFullName(), "->", result)
+			Logger.Warn("Boot", "Falla al cargar módulo", {
+				module = module:GetFullName(),
+				err = tostring(result),
+			})
 		end
 	end
 end
@@ -43,15 +50,24 @@ local function startServer()
 	}
 
 	for _, step in ipairs(startupSteps) do
+		local startedAt = os.clock()
 		local initOk, initErr = pcall(step.Init)
 		if not initOk then
+			Logger.Error("Boot", "Falló el Init de un servicio", {
+				service = step.Name,
+				err = tostring(initErr),
+			})
 			error(string.format("%s: %s", step.Name, tostring(initErr)))
 		end
+		Logger.Info("Boot", "Servicio iniciado", {
+			service = step.Name,
+			ms = math.floor((os.clock() - startedAt) * 1000),
+		})
 	end
 end
 
 local ok, err = pcall(startServer)
 
 if not ok then
-	warn(string.format("[ServerInit] Error al inicializar el servidor: %s", tostring(err)))
+	Logger.Error("Boot", "Error al inicializar el servidor", { err = tostring(err) })
 end

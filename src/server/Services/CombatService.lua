@@ -3,6 +3,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local CombatConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("CombatConfig"))
+local Logger = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Logger"))
+
 local REMOTE_NAME = "CombatAttackRequest"
 local CombatService = {}
 
@@ -355,7 +357,9 @@ local function sendCombatResult(player, input, accepted, reason, details)
 end
 
 local function rejectAttack(player, input, reason, now)
-	logEvent("CombatService", player, string.format("Solicitud %s rechazada: %s", input, reason), "Reject:" .. reason)
+	Logger.Count("Combat", "Rejected." .. reason)
+	Logger.Debug("Combat", "Solicitud rechazada",
+		{ player = player.Name, input = input, reason = reason }, "Reject:" .. reason)
 	resetCombo(player, reason)
 	sendCombatResult(player, input, false, reason)
 end
@@ -364,6 +368,7 @@ local function onAttackRequested(player, input)
 	local now = os.clock()
 	local previousRequest = lastRequestAt[player]
 	if previousRequest and now - previousRequest < CombatConfig.RequestInterval then
+		Logger.Count("Combat", "Rejected.RequestRateLimit")
 		logEvent("CombatService", player, "Solicitud rechazada: RequestRateLimit", "Reject:RequestRateLimit")
 		return
 	end
@@ -405,9 +410,11 @@ local function onAttackRequested(player, input)
 	nextAttackAt[player] = now + CombatConfig.Cooldown
 
 	logEvent("CombatService", player, "Ataque " .. input .. " aceptado (Damage=" .. CombatConfig.Damage .. ")")
+	Logger.Count("Combat", "Accepted")
 	advanceCombo(player, weapon.Name, input, now)
 	local comboState = getComboState(player)
 	local hitCount = applyAttack(character, root)
+	Logger.Count("Combat", if hitCount > 0 then "Hit.Landed" else "Hit.Miss")
 	if hitCount == 0 then
 		logEvent("CombatService", player, "Ataque " .. input .. " sin objetivo válido")
 	end

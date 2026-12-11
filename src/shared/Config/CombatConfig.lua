@@ -52,7 +52,7 @@ return {
 		Sword = {
 			{
 				Name = "Combo A",
-				Sequence = { "L", "RC", "L", "RC", "L" },
+				Sequence = { "L", "L", "L" },
 			},
 			{
 				Name = "Combo B",
