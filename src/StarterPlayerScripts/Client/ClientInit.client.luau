@@ -1,6 +1,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local sharedFolder = ReplicatedStorage:WaitForChild("Shared")
+local Logger = require(sharedFolder:WaitForChild("Logger"))
+Logger.Init()
 local configFolder = sharedFolder:WaitForChild("Config")
 local GameConfig = require(configFolder:WaitForChild("GameConfig"))
 
