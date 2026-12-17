@@ -11,4 +11,5 @@ return {
 	CaptureScriptErrors = true,
 	SummaryInterval = if IS_STUDIO then 60 else 0,
 	PrintReportOnClose = IS_STUDIO,
+	rata
 }

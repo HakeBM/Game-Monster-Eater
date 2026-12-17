@@ -7,7 +7,7 @@ for _, module in script.Parent:WaitForChild("Services"):GetChildren() do
 	if module:IsA("ModuleScript") then
 		local ok, result = pcall(require, module)
 		if not ok then
-			Logger.Warn("Boot", "Falla al cargar módulo", {
+			Logger.Warn("Boot", "Error al cargar el modulo", {
 				module = module:GetFullName(),
 				err = tostring(result),
 			})
