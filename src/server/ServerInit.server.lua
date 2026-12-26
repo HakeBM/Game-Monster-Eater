@@ -30,6 +30,7 @@ local function startServer()
 	local RewardService = require(servicesFolder:WaitForChild("RewardService"))
 	local DialogueService = require(servicesFolder:WaitForChild("DialogueService"))
 	local DayNightService = require(servicesFolder:WaitForChild("DayNightService"))
+	local EnemyService = require(servicesFolder:WaitForChild("EnemyService"))
 
 	print("================================")
 	print(string.format("   %s", GameConfig.Name))
@@ -47,6 +48,7 @@ local function startServer()
 		{ Name = "RewardService", Init = RewardService.Init },
 		{ Name = "DialogueService", Init = DialogueService.Init },
 		{ Name = "DayNightService", Init = DayNightService.Init },
+		{ Name = "EnemyService", Init = EnemyService.Init },
 	}
 
 	for _, step in ipairs(startupSteps) do

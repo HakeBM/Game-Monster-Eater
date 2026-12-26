@@ -89,27 +89,23 @@ local function write(level, category, message, fields, throttleKey, throttleSeco
 	end
 end
 
-function Logger.Debug(category, message, fields, throttleKey, throttleSeconds)
+function Logger.Debug(category, message, fields: any?, throttleKey: string?, throttleSeconds: number?)
 	write("Debug", category, message, fields, throttleKey, throttleSeconds)
 end
 
-function Logger.Info(category, message, fields, throttleKey, throttleSeconds)
+function Logger.Info(category, message, fields: any?, throttleKey: string?, throttleSeconds: number?)
 	write("Info", category, message, fields, throttleKey, throttleSeconds)
 end
 
-function Logger.Warn(category, message, fields, throttleKey, throttleSeconds)
+function Logger.Warn(category, message, fields: any?, throttleKey: string?, throttleSeconds: number?)
 	write("Warn", category, message, fields, throttleKey, throttleSeconds)
 end
 
-function Logger.Error(category, message, fields, throttleKey, throttleSeconds)
+function Logger.Error(category, message, fields: any?, throttleKey: string?, throttleSeconds: number?)
 	write("Error", category, message, fields, throttleKey, throttleSeconds)
 end
 
-function Logger.IsEnabled(level, category)
-	return isEnabled(LEVELS[level] or LEVELS.Info, category)
-end
-
-function Logger.Count(category, key, amount)
+function Logger.Count(category, key, amount: number?)
 	local id = category .. "." .. key
 	counters[id] = (counters[id] or 0) + (amount or 1)
 end
